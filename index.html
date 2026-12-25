@@ -1530,12 +1530,27 @@ const labels = {
   lecture: "ВСТУПИТЕЛЬНАЯ ЛЕКЦИЯ",
   exams: "ЭКЗАМЕНЫ"
 };
+
+const LECTURE_PASSWORD = "отделкадровкутуз2026";
+let lectureUnlocked = false;
+let pendingTabAfterPassword = null;
+
+function activateTab(tab) {
+  const button = document.querySelector(`.nav-item[data-tab="${tab}"]`);
+  if (!button) return;
+  document.querySelectorAll(".nav-item").forEach(item => item.classList.toggle("active", item === button));
+  document.querySelectorAll(".tab-panel").forEach(panel => panel.classList.toggle("active", panel.id === `tab-${tab}`));
+  document.getElementById("crumb").textContent = `ГЛАВНАЯ / ${labels[tab]}`;
+}
+
 document.querySelectorAll(".nav-item").forEach(button => {
   button.addEventListener("click", () => {
     const tab = button.dataset.tab;
-    document.querySelectorAll(".nav-item").forEach(item => item.classList.toggle("active", item === button));
-    document.querySelectorAll(".tab-panel").forEach(panel => panel.classList.toggle("active", panel.id === `tab-${tab}`));
-    document.getElementById("crumb").textContent = `ГЛАВНАЯ / ${labels[tab]}`;
+    if (tab === "lecture" && !lectureUnlocked) {
+      openLecturePasswordModal(tab);
+      return;
+    }
+    activateTab(tab);
   });
 });
 
@@ -1563,7 +1578,7 @@ const CHARTER_PARTS = [
           { num: "Статья 1.5.", text: "Незнание Устава, а также требований ФЗ «Об охране здоровья» №29-ФЗ и иных нормативных актов, не освобождает сотрудника от ответственности." },
           { num: "Статья 1.6.", text: "Решения Главного врача в рамках его компетенции обязательны к исполнению и могут быть обжалованы в установленном порядке." },
           { num: "Статья 1.7.", text: "Главный врач вправе издавать внутренние указы, приложения и регламенты, не противоречащие законодательству и настоящему Уставу, а также дополнять и изменять Устав в установленном порядке." },
-          { num: "Статья 1.8.", text: "Главный врач и его заместители применяют взыскания только за конкретные нарушения в порядке, установленном Трудовым кодексом и настоящим Уставом." },
+          { num: "Статья 1.8.", text: "Главный врач и его заместители применяют взыскания только за конкретные нарушения в порядке, установленном Трудовым кодексом и настоящим Уставу." },
           { num: "Статья 1.9.", text: "За нарушение положений Устава применяются меры взыскания, предусмотренные Главой 9." },
           { num: "Статья 1.10.", text: "Руководящий и Старший состав Больницы может выполнять обязанности любых отделов и должностей ЦГБ №7." }
         ]
@@ -2406,13 +2421,27 @@ const modalSub = document.getElementById("modalSub");
 
 let pendingExamMode = null;
 
+function openLecturePasswordModal(tab) {
+  pendingExamMode = null;
+  pendingTabAfterPassword = tab;
+  modalError.textContent = "";
+  modalPasswordInput.value = "";
+  modalSub.textContent = "Для доступа к разделу «Вступительная лекция» введите пароль.";
+  modalConfirmBtn.textContent = "Открыть";
+  passwordModal.classList.add("show");
+  passwordModal.setAttribute("aria-hidden", "false");
+  setTimeout(() => modalPasswordInput.focus(), 50);
+}
+
 function openPasswordModal(mode) {
   pendingExamMode = mode;
+  pendingTabAfterPassword = null;
   modalError.textContent = "";
   modalPasswordInput.value = "";
   modalSub.textContent = mode === "intermediate"
     ? "Для начала промежуточного экзамена введите пароль."
     : "Для начала итогового экзамена введите пароль.";
+  modalConfirmBtn.textContent = "Начать";
   passwordModal.classList.add("show");
   passwordModal.setAttribute("aria-hidden", "false");
   setTimeout(() => modalPasswordInput.focus(), 50);
@@ -2422,10 +2451,23 @@ function closePasswordModal() {
   passwordModal.classList.remove("show");
   passwordModal.setAttribute("aria-hidden", "true");
   pendingExamMode = null;
+  pendingTabAfterPassword = null;
 }
 
 function submitPasswordModal() {
   const value = modalPasswordInput.value.trim().toLowerCase();
+  if (pendingTabAfterPassword) {
+    if (value !== LECTURE_PASSWORD) {
+      modalError.textContent = "Неверный пароль. Попробуйте снова.";
+      modalPasswordInput.focus();
+      return;
+    }
+    const targetTab = pendingTabAfterPassword;
+    lectureUnlocked = true;
+    closePasswordModal();
+    activateTab(targetTab);
+    return;
+  }
   if (value !== EXAM_PASSWORD) {
     modalError.textContent = "Неверный пароль. Попробуйте снова.";
     modalPasswordInput.focus();

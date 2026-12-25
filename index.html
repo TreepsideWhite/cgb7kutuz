@@ -181,6 +181,15 @@ mark.hl{background:#f7c5c9;color:#2c181a;padding:1px 4px;border-radius:4px;font-
 .poip-shot img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;background:#161518}
 .poip-shot-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:#fbf5f5;color:#5e494d;font-size:11.5px;border-top:1px solid var(--line)}
 
+
+/* Кнопка звука экзамена и анимация нажатия */
+.exam-sound-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:#fbf7f7;color:var(--ink);font:700 10.5px Manrope;cursor:pointer;transition:.16s}
+.exam-sound-btn:hover{border-color:var(--blue);background:#f7e7e8}
+.exam-sound-btn.muted{opacity:.65}
+body.dark-theme .exam-sound-btn{background:#201f22;border-color:#443d41;color:#eee6e7}
+body.dark-theme .exam-sound-btn:hover{border-color:#d47b82;background:#342a2d}
+.exam-opt-btn:active:not(:disabled){transform:scale(.99)}
+
 /* Интерактивный экзамен и подсветка выбранного варианта */
 .exam-box{border:1px solid var(--line);border-radius:14px;padding:22px;background:#fff;margin-top:16px;transition:background .25s,border-color .25s}
 .exam-top-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
@@ -371,6 +380,7 @@ body.dark-theme .toast{background:#e7dfe0;color:#282326}
           <button class="nav-item" data-tab="gosrules"><span class="nav-icon">§</span> ОСНОВНЫЕ ПРАВИЛА ГОСУДАРСТВЕННЫХ ОРГАНИЗАЦИЙ <span class="chevron">›</span></button>
           <button class="nav-item" data-tab="worklog"><span class="nav-icon">📷</span> ПРАВИЛА ФИКСАЦИИ РАБОЧЕЙ ДЕЯТЕЛЬНОСТИ <span class="chevron">›</span></button>
           <button class="nav-item" data-tab="legislation"><span class="nav-icon">⚖</span> ЗАКОНОДАТЕЛЬСТВО <span class="chevron">›</span></button>
+          <button class="nav-item" data-tab="lecture"><span class="nav-icon">🎓</span> ВСТУПИТЕЛЬНАЯ ЛЕКЦИЯ <span class="chevron">›</span></button>
           <button class="nav-item" data-tab="exams"><span class="nav-icon">✓</span> ЭКЗАМЕНЫ <span class="chevron">›</span></button>
           <div class="side-bottom"><span class="side-cross">+</span><b>ЦГБ №7</b><small>RMRP ROLEPLAY</small></div>
         </aside>
@@ -745,7 +755,7 @@ body.dark-theme .toast{background:#e7dfe0;color:#282326}
 
               <div class="step-card">
                 <div class="step-head"><span class="step-badge">ШАГ 6</span><h4>Фиксация результата</h4></div>
-                <p>После выдачи документа появится системное уведомление: <i>«Вы выдали документ и получите премию 3 000 рублей с зарплатой»</i>. Обязательно сделайте <b>скриншот</b> этого уведомления — это ваша фиксация выполненной работы согласно общим правилам ЦГБ.</p>
+                <p>После выдачи документа появится системное уведомление: <i>«Вы выдали документ и получите премию 3 200 рублей с зарплатой»</i>. Обязательно сделайте <b>скриншот</b> этого уведомления — это ваша фиксация выполненной работы согласно общим правилам ЦГБ.</p>
                 <div class="rp-tip"><b>💡 Лайфхак для ивентов:</b> заранее подготовьте короткую фразу для отчёта в чат фракции: «[Имя], выдал ЛМК, скриншот приложен».</div>
               </div>
 
@@ -767,7 +777,7 @@ body.dark-theme .toast{background:#e7dfe0;color:#282326}
               </div>
               <div class="step-card">
                 <h4>Премиальная выплата</h4>
-                <p>При корректном оформлении документа и полном соблюдении регламента сотруднику автоматически начисляется <b>3 000 рублей</b> вместе с ближайшей выплатой заработной платы.</p>
+                <p>При корректном оформлении документа и полном соблюдении регламента сотруднику автоматически начисляется <b>3 200 рублей</b> вместе с ближайшей выплатой заработной платы.</p>
               </div>
             </div>
 
@@ -975,7 +985,7 @@ body.dark-theme .toast{background:#e7dfe0;color:#282326}
                 <div class="step-head"><span class="step-badge">ПОГРУЗКА</span><h4>Во время погрузки ящиков в грузовые автомобили</h4></div>
                 <ol>
                   <li><b>С ящиками не прыгаем</b>, то есть «пробел» не нажимаем!</li>
-                  <li><b>Взяли коробку — сделали скриншот</b> (бодикамера должна быть включена).</li>
+                  <li><b>Взяли коробку — сделали скриншот</b> (бодикамера должна быть включена). Также можно сфотографировать жёлтую линию.</li>
                 </ol>
               </div>
 
@@ -1335,17 +1345,17 @@ body.dark-theme .toast{background:#e7dfe0;color:#282326}
 
               <div class="step-card">
                 <div class="step-head"><span class="step-badge">МЕДКНИЖКИ</span><h4>Медкнижки <span class="cmd-path">💊⌠медкнижки⌡</span></h4></div>
-                <p>На скриншоте должно быть видно уведомление: <i>«Вы выдали документ и получите премию 3000 рублей с зарплатой»</i></p>
+                <p>На скриншоте должно быть видно уведомление: <i>«Вы выдали документ и получите премию 3200 рублей с зарплатой»</i></p>
               </div>
 
               <div class="step-card">
                 <div class="step-head"><span class="step-badge">ПОСТАВКИ</span><h4>Поставки (наши) <span class="cmd-path">💊⌠поставки⌡</span></h4></div>
-                <p>На скриншоте должно быть видно: процесс погрузки ящиков в ПА</p>
+                <p>На скриншоте должно быть видно: процесс погрузки ящиков в ПА или жёлтую линию</p>
               </div>
 
               <div class="step-card">
                 <div class="step-head"><span class="step-badge">СОДЕЙСТВИЕ</span><h4>Поставки (содействие) <span class="cmd-path">💊⌠поставки-содействие⌡</span></h4></div>
-                <p>На скриншоте должно быть видно одно из трёх: уведомление <i>«Вы получите премию 3,5 тыс. рублей за участие в государственной поставке»</i>; процесс погрузки ящиков</p>
+                <p>На скриншоте должно быть видно одно из трёх: уведомление <i>«Вы получите премию 3,5 тыс. рублей за участие в государственной поставке»</i>; процесс погрузки ящиков; жёлтую линию</p>
               </div>
 
               <div class="step-card">
@@ -1398,6 +1408,26 @@ body.dark-theme .toast{background:#e7dfe0;color:#282326}
                 <span class="law-title">Федеральный закон «О воздушном пространстве» № 95-ФЗ (последняя редакция)</span>
                 <span class="law-link-badge">ФОРУМ RMRP ↗</span>
               </a>
+            </div>
+          </article>
+
+          <article class="tab-panel" id="tab-lecture">
+            <div class="section-kicker">ЛЕКЦИЯ · АКАДЕМИЯ</div>
+            <h2>Вступительная лекция <em>ЦГБ №7</em></h2>
+            <p class="description">Презентация вступительного обучающего курса Отдела Кадров ЦГБ №7 (Кутузовский федеральный округ). Листайте слайды прямо на странице.</p>
+
+            <div class="poip-shot" style="background:#161518;">
+              <iframe
+                src="https://docs.google.com/presentation/d/1WWIufX8fY_ahI_75kAwnCey1P-zCTMlXlTR9Hef77MM/embed?start=false&loop=false&delayms=3000"
+                style="width:100%;aspect-ratio:16/9;border:0;display:block;min-height:460px;"
+                allowfullscreen="true"
+                mozallowfullscreen="true"
+                webkitallowfullscreen="true"
+                title="Вступительная лекция | ЦГБ №7 | Кутузовский">
+              </iframe>
+              <div class="poip-shot-bar">
+                <span>Вступительная лекция | ЦГБ №7 | Кутузовский</span>
+              </div>
             </div>
           </article>
 
@@ -1497,6 +1527,7 @@ const labels = {
   gosrules: "ОСНОВНЫЕ ПРАВИЛА ГОСУДАРСТВЕННЫХ ОРГАНИЗАЦИЙ",
   worklog: "ПРАВИЛА ФИКСАЦИИ РАБОЧЕЙ ДЕЯТЕЛЬНОСТИ",
   legislation: "ЗАКОНОДАТЕЛЬСТВО",
+  lecture: "ВСТУПИТЕЛЬНАЯ ЛЕКЦИЯ",
   exams: "ЭКЗАМЕНЫ"
 };
 document.querySelectorAll(".nav-item").forEach(button => {
@@ -2184,7 +2215,7 @@ const EXAM_FINAL = [
   { q: "Что означает тен-код 10-6?", options: ["Занят, ожидайте", "Принято", "Сбор", "Локация"], correct: 0 },
   { q: "Что означает тен-код 10-1?", options: ["Врача-терапевта/нарколога в холл", "Отбой", "Принято", "Сбор"], correct: 0 },
   { q: "Сколько составляет премия за выдачу справки от нарколога?", options: ["1 750 рублей", "3 000 рублей", "640 рублей", "10 000 рублей"], correct: 0 },
-  { q: "Сколько составляет премия за выдачу медицинской книжки?", options: ["3 000 рублей", "1 750 рублей", "640 рублей", "10 000 рублей"], correct: 0 },
+  { q: "Сколько составляет премия за выдачу медицинской книжки?", options: ["3 200 рублей", "1 750 рублей", "640 рублей", "10 000 рублей"], correct: 0 },
   { q: "Сколько составляет выплата за выдачу таблетки?", options: ["640 рублей", "1 750 рублей", "3 000 рублей", "10 000 рублей"], correct: 0 },
   { q: "Что нужно сделать при погрузке ящиков?", options: ["Сделать скриншот с включённой бодикамерой", "Прыгать с ящиками", "Открыть кейсы", "Ничего"], correct: 0 },
   { q: "Можно ли прыгать с ящиками при погрузке?", options: ["Запрещено", "Разрешено", "Только ночью", "Только с разрешения"], correct: 0 },
@@ -2203,6 +2234,105 @@ const EXAM_FINAL = [
   { q: "Что нужно сделать, когда таймер кончился?", options: ["Написать в рацию «Начали!»", "Ничего", "Написать «30 секунд!»", "Написать «10 секунд!»"], correct: 0 }
 ];
 
+
+/* ================= ЗВУКОВЫЕ ЭФФЕКТЫ ЭКЗАМЕНА (Web Audio API) ================= */
+let examAudioCtx = null;
+let examSoundEnabled = localStorage.getItem("cgb7-exam-sound") !== "false";
+
+function getExamAudioContext() {
+  if (!examSoundEnabled) return null;
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return null;
+  if (!examAudioCtx) {
+    examAudioCtx = new AudioCtx();
+  }
+  if (examAudioCtx.state === "suspended") {
+    examAudioCtx.resume().catch(() => {});
+  }
+  return examAudioCtx;
+}
+
+function playTone(freq, duration, type = "sine", gainPeak = 0.08, delay = 0, endFreq = null) {
+  const ctx = getExamAudioContext();
+  if (!ctx) return;
+  const startTime = ctx.currentTime + delay;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, startTime);
+  if (endFreq !== null) {
+    osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), startTime + duration);
+  }
+  gain.gain.setValueAtTime(0.0001, startTime);
+  gain.gain.linearRampToValueAtTime(gainPeak, startTime + 0.01);
+  gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(startTime);
+  osc.stop(startTime + duration + 0.02);
+}
+
+const ExamSound = {
+  click() {
+    playTone(520, 0.055, "triangle", 0.07, 0, 260);
+  },
+  next() {
+    playTone(620, 0.065, "sine", 0.06, 0, 780);
+  },
+  correct() {
+    playTone(587.33, 0.11, "triangle", 0.08, 0);
+    playTone(880, 0.18, "triangle", 0.09, 0.09);
+  },
+  wrong() {
+    playTone(250, 0.14, "sawtooth", 0.065, 0, 175);
+    playTone(185, 0.2, "sawtooth", 0.06, 0.11, 130);
+  },
+  pass() {
+    playTone(523.25, 0.12, "triangle", 0.08, 0);
+    playTone(659.25, 0.12, "triangle", 0.08, 0.11);
+    playTone(783.99, 0.14, "triangle", 0.085, 0.22);
+    playTone(1046.5, 0.28, "triangle", 0.095, 0.34);
+  },
+  fail() {
+    playTone(392.0, 0.15, "sine", 0.075, 0, 349.23);
+    playTone(329.63, 0.16, "sine", 0.075, 0.15, 293.66);
+    playTone(261.63, 0.28, "sine", 0.08, 0.31, 196.0);
+  }
+};
+
+function createSoundToggleButton() {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "exam-sound-btn" + (examSoundEnabled ? "" : " muted");
+  btn.id = "examSoundToggleBtn";
+  const syncLabel = () => {
+    btn.classList.toggle("muted", !examSoundEnabled);
+    btn.innerHTML = examSoundEnabled ? "🔊 Звук: вкл" : "🔇 Звук: выкл";
+    btn.setAttribute("aria-pressed", examSoundEnabled ? "true" : "false");
+  };
+  syncLabel();
+  btn.addEventListener("click", () => {
+    examSoundEnabled = !examSoundEnabled;
+    localStorage.setItem("cgb7-exam-sound", String(examSoundEnabled));
+    syncLabel();
+    if (examSoundEnabled) {
+      ExamSound.click();
+    }
+  });
+  return btn;
+}
+
+function mountSoundToggleButtons() {
+  const startBar = document.querySelector("#examStartScreen .exam-top-bar");
+  if (startBar && !startBar.querySelector("#examSoundToggleBtn")) {
+    startBar.appendChild(createSoundToggleButton());
+  }
+  const runBar = document.querySelector("#examRunScreen .exam-top-bar");
+  if (runBar && !runBar.querySelector("#examSoundToggleBtn")) {
+    runBar.appendChild(createSoundToggleButton());
+  }
+}
+
 const EXAM_PASSWORD = "академиякутуз2026";
 
 const examState = {
@@ -2212,6 +2342,30 @@ const examState = {
   answered: false,
   questions: []
 };
+
+function shuffleArray(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function buildShuffledQuestions(sourceQuestions) {
+  return sourceQuestions.map(item => {
+    const indexed = item.options.map((text, idx) => ({
+      text,
+      isCorrect: idx === item.correct
+    }));
+    const shuffled = shuffleArray(indexed);
+    return {
+      q: item.q,
+      options: shuffled.map(o => o.text),
+      correct: shuffled.findIndex(o => o.isCorrect)
+    };
+  });
+}
 
 const examStartScreen = document.getElementById("examStartScreen");
 const examRunScreen = document.getElementById("examRunScreen");
@@ -2298,11 +2452,12 @@ function startExam(mode, skipPassword = false) {
     return;
   }
 
+  const rawQuestions = mode === "intermediate" ? EXAM_INTERMEDIATE : EXAM_FINAL;
   examState.mode = mode;
   examState.index = 0;
   examState.score = 0;
   examState.answered = false;
-  examState.questions = mode === "intermediate" ? EXAM_INTERMEDIATE : EXAM_FINAL;
+  examState.questions = buildShuffledQuestions(rawQuestions);
 
   examStartScreen.classList.add("hidden");
   examRunScreen.classList.remove("hidden");
@@ -2316,6 +2471,7 @@ function renderExamQuestion() {
 
   examProgressTag.textContent = `ВОПРОС ${examState.index + 1} ИЗ ${total}`;
   examScoreText.textContent = `Баллы: ${examState.score} / ${total}`;
+  mountSoundToggleButtons();
 
   examContent.innerHTML = `
     <h3 class="exam-q-title">${q.q}</h3>
@@ -2369,8 +2525,10 @@ function renderExamQuestion() {
       feedbackEl.classList.remove("hidden");
       if (chosen === correct) {
         examState.score++;
+        ExamSound.correct();
         feedbackEl.innerHTML = `Вы выбрали вариант: <b>${q.options[chosen]}</b>. Ответ верный (+1 балл).`;
       } else {
+        ExamSound.wrong();
         feedbackEl.innerHTML = `Вы выбрали вариант: <b>${q.options[chosen]}</b>. Правильный ответ: <b>${q.options[correct]}</b>.`;
       }
 
@@ -2380,6 +2538,7 @@ function renderExamQuestion() {
   });
 
   nextBtn.addEventListener("click", () => {
+    ExamSound.next();
     if (examState.index + 1 < total) {
       examState.index++;
       renderExamQuestion();
@@ -2389,9 +2548,11 @@ function renderExamQuestion() {
   });
 
   document.getElementById("examRestartBtn").addEventListener("click", () => {
+    ExamSound.click();
     examRunScreen.classList.add("hidden");
     examStartScreen.classList.remove("hidden");
     refreshExamGate();
+mountSoundToggleButtons();
   });
 }
 
@@ -2401,6 +2562,11 @@ function finishExam() {
   const pass = examState.mode === "intermediate" ? 12 : 23;
 
   const passed = score >= pass;
+  if (passed) {
+    ExamSound.pass();
+  } else {
+    ExamSound.fail();
+  }
 
   if (passed) {
     if (examState.mode === "intermediate") {
@@ -2428,12 +2594,14 @@ function finishExam() {
   `;
 
   document.getElementById("examBackToStartBtn").addEventListener("click", () => {
+    ExamSound.click();
     examRunScreen.classList.add("hidden");
     examStartScreen.classList.remove("hidden");
     refreshExamGate();
   });
 
   document.getElementById("examRetryBtn").addEventListener("click", () => {
+    ExamSound.click();
     startExam(examState.mode, false);
   });
 }
